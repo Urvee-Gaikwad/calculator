@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      font-family: Arial, sans-serif;
+    }
+    .calculator {
+      background: #2196f3;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 350px;
+    }
+    .display {
+      width: 100%;
+      height: 60px;
+      background: #fff;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 2rem;
+      text-align: right;
+      padding: 10px;
+      box-sizing: border-box;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 60px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #0d47a1;
+      color: white;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+    button.operator {
+      background: #ff9800;
+    }
+    button.operator:hover {
+      background: #e68900;
+    }
+    button.equal {
+      background: #4caf50;
+      grid-column: span 2;
+    }
+    button.equal:hover {
+      background: #43a047;
+    }
+    button.clear {
+      background: #f44336;
+    }
+    button.clear:hover {
+      background: #d32f2f;
+    }
+
+    /* 📱 Mobile Adjustments */
+    @media (max-width: 400px) {
+      .display {
+        font-size: 1.5rem;
+        height: 50px;
+      }
+      button {
+        height: 50px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button class="operator">%</button>
+      <button class="operator">/</button>
+      <button class="operator">*</button>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">-</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">+</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equal">=</button>
+      <button>0</button>
+      <button>.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+
+    let currentInput = "0";
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (value === "C") {
+          currentInput = "0";
+        } else if (value === "=") {
+          try {
+            currentInput = eval(currentInput).toString();
+          } catch {
+            currentInput = "Error";
+          }
+        } else {
+          if (currentInput === "0" || currentInput === "Error") {
+            currentInput = value;
+          } else {
+            currentInput += value;
+          }
+        }
+
+        display.textContent = currentInput;
+      });
+    });
+  </script>
+</body>
+</html>
